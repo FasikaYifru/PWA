@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Tracker</title>
+  <link rel="manifest" href="app.json" />
+  <link rel="stylesheet" href="pwa.css" />
+</head>
+<body>
+  <h1>Media Tracker</h1>
+  <div class="media-list" id="media-list"></div>
+
+  <script src="pwa.js"></script>
+  <script>
+    const items = [
+      { id: 1, title: "Big Dawg", type: "Movie", image: "images/fu.png" },
+      { id: 2, title: "Big pimpin", type: "TV Show", image: "images/abd.png" },
+      { id: 3, title: "Don't do drugs", type: "TV Show", image: "images/me.png" }
+    ];
+
+    const list = document.getElementById("media-list");
+    items.forEach(({ title, type, image }) => {
+      list.insertAdjacentHTML("beforeend", `
+        <div class="media-card">
+          <img src="${image}" alt="${title}" />
+          <div class="info"><h2>${title}</h2><span>${type}</span></div>
+        </div>
+      `);
+    });
+
+    console.log("Standalone mode:", isStandaloneApp());
+    console.log("test")
+  </script>
+</body>
+</html>
