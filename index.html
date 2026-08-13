@@ -1,16 +1,32 @@
+<!--
+  index.html - App Entry Point
+
+  The main HTML file and starting point of the PWA. Every PWA needs a root HTML file
+  that the browser loads first. Two things here make it a PWA:
+
+  1. <link rel="manifest"> — links the Web App Manifest (manifest.json), which tells
+     the browser the app is installable and how it should look when installed.
+
+  2. serviceWorker.register() — registers sw.js, enabling offline support and caching.
+
+  Both are required for the browser to consider this app installable as a PWA.
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PWA</title>
+  <!-- Links the manifest so the browser knows this is an installable PWA -->
   <link rel="manifest" href="manifest.json" />
+  <!-- Cached by the service worker so the app renders offline -->
   <link rel="stylesheet" href="pwa.css" />
 </head>
 <body>
   <h1>PWA</h1>
   <div class="media-list" id="media-list"></div>
 
+  <!-- Cached by the service worker; provides the isStandaloneApp() helper -->
   <script src="pwa.js"></script>
   <script>
     const items = [
@@ -32,6 +48,8 @@
     console.log("Standalone mode:", isStandaloneApp());
     console.log("test")
 
+    // Register the service worker — enables offline caching and is required for PWA install prompts.
+    // Only runs in browsers that support it; must be served over HTTPS or localhost.
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js");
     }

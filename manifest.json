@@ -1,4 +1,11 @@
 {
+  "_comment": [
+    "manifest.json - Web App Manifest",
+    "Required for PWA installability. This file tells the browser how to present",
+    "the app when installed on a device — its name, icon, colors, and how it launches.",
+    "Without this, the browser will not show the 'Add to Home Screen' prompt.",
+    "Linked in index.html via <link rel='manifest' href='manifest.json' />."
+  ],
   "name": "PWA",
   "short_name": "PWA",
   "start_url": "/",

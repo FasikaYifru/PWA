@@ -1,3 +1,15 @@
+/**
+ * pwa.css - App Styles
+ *
+ * Handles all visual styling for the app.
+ * Kept in a separate file so it can be pre-cached by the service worker (sw.js),
+ * allowing the app to render correctly even when offline.
+ *
+ * Also contains PWA-specific styles using the (display-mode: standalone) media query,
+ * which only applies when the app is installed and running outside the browser.
+ */
+
+/* Only show .app-button when running as an installed PWA, not in a browser tab */
 .app-button {
   display: none;
 }
