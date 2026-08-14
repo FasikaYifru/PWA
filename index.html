@@ -23,30 +23,111 @@
   <link rel="stylesheet" href="pwa.css" />
 </head>
 <body>
-  <h1>PWA</h1>
-  <div class="media-list" id="media-list"></div>
+
+  <!-- Screen 1: card grid (home) -->
+  <div id="screen-home">
+    <h1>PWA</h1>
+    <div class="media-list" id="media-list"></div>
+  </div>
+
+  <!-- Screen 2: detail view — hidden until a card is clicked -->
+  <div id="screen-detail">
+    <button class="back-btn" onclick="navigate('home')">← Back</button>
+    <div id="detail-content"></div>
+  </div>
 
   <!-- Cached by the service worker; provides the isStandaloneApp() helper -->
   <script src="pwa.js"></script>
   <script>
     const items = [
-      { id: 1, title: "Big Dawg", type: "Movie", image: "images/fu.png" },
-      { id: 2, title: "Big pimpin", type: "TV Show", image: "images/abd.png" },
-      { id: 3, title: "Don't do drugs", type: "TV Show", image: "images/me.png" }
+      {
+        id: 1,
+        title: "Big Dawg",
+        type: "Movie",
+        image: "images/fu.png",
+        year: 2024,
+        rating: "PG-13",
+        genre: "Action",
+        description: "A lone wanderer known only as Big Dawg navigates the unforgiving streets of the city, taking on rivals and building an unlikely crew along the way."
+      },
+      {
+        id: 2,
+        title: "Big pimpin",
+        type: "TV Show",
+        image: "images/abd.png",
+        year: 2023,
+        rating: "TV-MA",
+        genre: "Drama",
+        description: "A charismatic hustler climbs the social ladder one scheme at a time. Each episode raises the stakes — and the fashion budget."
+      },
+      {
+        id: 3,
+        title: "Don't do drugs",
+        type: "TV Show",
+        image: "images/me.png",
+        year: 2023,
+        rating: "TV-14",
+        genre: "Comedy",
+        description: "A well-meaning public health PSA somehow becomes the most binge-watched show of the year. Critically acclaimed. Inexplicably funny."
+      }
     ];
 
+    // Render the home card grid
     const list = document.getElementById("media-list");
-    items.forEach(({ title, type, image }) => {
+    items.forEach(({ id, title, type, image }) => {
       list.insertAdjacentHTML("beforeend", `
-        <div class="media-card">
+        <div class="media-card" onclick="navigate('detail', ${id})">
           <img src="${image}" alt="${title}" />
           <div class="info"><h2>${title}</h2><span>${type}</span></div>
         </div>
       `);
     });
 
+    // Navigate by updating the URL hash — no page reload
+    // hash: #home  → card grid
+    // hash: #detail/1 → detail screen for item with id 1
+    function navigate(screen, id) {
+      window.location.hash = id ? `${screen}/${id}` : screen;
+    }
+
+    // Router: reads the current hash and shows the matching screen
+    function router() {
+      const hash = window.location.hash.replace('#', '') || 'home';
+
+      if (hash.startsWith('detail/')) {
+        const id   = parseInt(hash.split('/')[1]);
+        const item = items.find(i => i.id === id);
+
+        document.getElementById('screen-home').style.display   = 'none';
+        document.getElementById('screen-detail').style.display = 'block';
+
+        document.getElementById('detail-content').innerHTML = `
+          <div class="detail-card">
+            <img src="${item.image}" alt="${item.title}" />
+            <div class="detail-info">
+              <h2>${item.title}</h2>
+              <div class="detail-meta">
+                <span class="badge">${item.type}</span>
+                <span class="badge">${item.genre}</span>
+                <span class="badge">${item.rating}</span>
+                <span class="year">${item.year}</span>
+              </div>
+              <p class="detail-description">${item.description}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        // Default: show home, hide detail
+        document.getElementById('screen-home').style.display   = 'block';
+        document.getElementById('screen-detail').style.display = 'none';
+      }
+    }
+
+    // Run router on first load and whenever the hash changes (handles browser back button)
+    window.addEventListener('hashchange', router);
+    router();
+
     console.log("Standalone mode:", isStandaloneApp());
-    console.log("test")
 
     // Register the service worker — enables offline caching and is required for PWA install prompts.
     // Only runs in browsers that support it; must be served over HTTPS or localhost.

@@ -9,10 +9,10 @@
  */
 
 // Cache name — bump the version (e.g. v2) to force cache refresh on update
-const CACHE = "media-tracker-v1";
+const CACHE = "pwa-v2";
 
 // Core files to pre-cache during install so the app works offline
-const ASSETS = ["/", "/index.html", "/pwa.css", "/pwa.js", "/manifest.json"];
+const ASSETS = ["/", "/index.html", "/pwa.css", "/pwa.js", "/manifest.json", "/images/fu.png", "/images/abd.png", "/images/me.png"];
 
 // Install event: fires once when the service worker is first registered.
 // Downloads and stores all ASSETS into the cache.
